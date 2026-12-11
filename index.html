@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Triad RTS</title>
+    <style>
+      :root {
+        --bg: #0e100d;
+        --panel: #171a15;
+        --panel-edge: #2c3128;
+        --text: #d9dccf;
+        --muted: #7d8273;
+        --accent: #7dff7d;
+        --ore: #5ce1e6;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+        font: 13px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+      [hidden] { display: none !important; }
+
+      #setup { display: grid; place-items: center; height: 100%; }
+      .setup-card { background: var(--panel); border: 1px solid var(--panel-edge); padding: 28px 32px; min-width: 340px; }
+      .setup-card h1 { margin: 0 0 4px; font-size: 22px; letter-spacing: 0.08em; text-transform: uppercase; }
+      .setup-card p { margin: 0 0 20px; color: var(--muted); }
+      .setup-card label { display: grid; grid-template-columns: 110px 1fr; align-items: center; margin-bottom: 10px; }
+      .setup-card select, .setup-card input { background: #0b0d0a; color: var(--text); border: 1px solid var(--panel-edge); padding: 6px 8px; font: inherit; }
+      .setup-card button { margin-top: 10px; width: 100%; padding: 10px; background: var(--accent); color: #0b0d0a;
+        border: 0; font-weight: 700; letter-spacing: 0.05em; cursor: pointer; text-transform: uppercase; }
+
+      #game { display: grid; grid-template-rows: 32px 1fr 150px; height: 100%; }
+      #topbar { display: flex; gap: 22px; align-items: center; padding: 0 14px; background: var(--panel);
+        border-bottom: 1px solid var(--panel-edge); font-variant-numeric: tabular-nums; }
+      #topbar .stat b { margin-left: 6px; }
+      #topbar .ore b { color: var(--ore); }
+      #hud-supply.blocked { color: #ff5a4a; }
+      #hud-race { font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+      #hud-debug { margin-left: auto; color: var(--muted); font-family: ui-monospace, monospace; font-size: 11px; }
+      #view { width: 100%; height: 100%; display: block; cursor: crosshair; }
+
+      #bottom { display: grid; grid-template-columns: 150px 1fr 340px; gap: 12px; padding: 10px; background: var(--panel);
+        border-top: 1px solid var(--panel-edge); }
+      #minimap { width: 130px; height: 130px; border: 1px solid var(--panel-edge); image-rendering: pixelated; cursor: pointer; }
+      #hud-selection .sel-name { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+      #hud-selection .muted { color: var(--muted); }
+      .queue { margin-top: 6px; display: flex; gap: 4px; flex-wrap: wrap; }
+      .q-item { background: #0b0d0a; border: 1px solid var(--panel-edge); padding: 2px 6px; }
+      #hud-card { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; align-content: start; }
+      #hud-card button { position: relative; display: grid; gap: 2px; text-align: left; padding: 8px; background: #0b0d0a;
+        color: var(--text); border: 1px solid var(--panel-edge); cursor: pointer; font: inherit; min-height: 58px; }
+      #hud-card button:hover:not(:disabled) { border-color: var(--accent); }
+      #hud-card button:disabled { opacity: 0.4; cursor: default; }
+      #hud-card small { color: var(--muted); }
+      #hud-card kbd { position: absolute; top: 4px; right: 6px; color: var(--muted); font-size: 11px; }
+      .help { color: var(--muted); font-size: 11px; margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <section id="setup">
+      <div class="setup-card">
+        <h1>Triad RTS</h1>
+        <p>Prototype build: economy and production only.</p>
+        <label>Your race <select id="setup-race"></select></label>
+        <label>Opponent <select id="setup-enemy"></select></label>
+        <label>Map seed <input id="setup-seed" type="number" min="0" step="1" /></label>
+        <button id="setup-start">Start</button>
+      </div>
+    </section>
+
+    <section id="game" hidden>
+      <header id="topbar">
+        <span id="hud-race"></span>
+        <span class="stat ore">Ore<b id="hud-ore">0</b></span>
+        <span class="stat">Supply<b id="hud-supply">0/0</b></span>
+        <span class="stat">Time<b id="hud-clock">0:00</b></span>
+        <span id="hud-debug"></span>
+      </header>
+      <canvas id="view"></canvas>
+      <footer id="bottom">
+        <canvas id="minimap" width="128" height="128"></canvas>
+        <div>
+          <div id="hud-selection"></div>
+          <div class="help">
+            Left-drag: select · Right-click: move / harvest / rally · Q, W: train · S: stop ·
+            Arrows: pan · Space: home · P: pause · +/−: speed
+          </div>
+        </div>
+        <div id="hud-card"></div>
+      </footer>
+    </section>
+
+    <script type="module" src="./build/src/client/main.js"></script>
+  </body>
+</html>
